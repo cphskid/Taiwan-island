@@ -51,6 +51,7 @@ function SaltEasy({ oops, onDone }: { oops: () => void; onDone: () => void }) {
   const [fails, setFails] = useState(0);
   const [won, setWon] = useState(false);
   const [say, setSay] = useState<Line | null>(null);
+  const rained = useRef(false); // 這一輪有沒有鹽田被雨沖掉（失敗時拿來判斷要講什麼）
   const alive = useRef(true);
   useEffect(() => () => { alive.current = false; }, []);
   const over = day >= lv.days.length;
@@ -64,7 +65,7 @@ function SaltEasy({ oops, onDone }: { oops: () => void; onDone: () => void }) {
     const r = easyDay(lv, pans, a, c, day);
     if (!r.ok) return;
     setWashed(r.washed);
-    if (r.washed.length) { sfx('SE-71'); setSay(SALT_EASY_SAY.washed); }
+    if (r.washed.length) { rained.current = true; sfx('SE-71'); setSay(SALT_EASY_SAY.washed); }
     else if (c && sky === 'sun' && pans.v.some((x) => x >= 0 && x < lv.ready)) { sfx('SE-02'); setSay(SALT_EASY_SAY.shade); }
     else { sfx(a.kind === 'harvest' ? 'SE-108' : sky === 'sun' ? 'SE-01' : 'SE-02'); setSay(null); }
     setPans(r.pans); setAct(null); setCover(false);
@@ -77,7 +78,10 @@ function SaltEasy({ oops, onDone }: { oops: () => void; onDone: () => void }) {
     oops();
     const f = fails + 1;
     setFails(f);
-    setSay(f >= 2 ? SALT_EASY_SAY.spot : f === 1 ? SALT_EASY_SAY.short(total) : SALT_EASY_SAY.hint);
+    // 看這一輪卡在哪裡給提示：田裡有結好的鹽卻一次都沒收→講收鹽；有被雨沖→講草蓆；都不是→講別讓鹽田空著
+    setSay(r.pans.salt === 0 && total > 0 ? SALT_EASY_SAY.nocollect(total)
+      : f >= 2 ? SALT_EASY_SAY.spot
+      : rained.current ? SALT_EASY_SAY.short(total) : SALT_EASY_SAY.sunny(total));
   };
 
   // 第一天：小蓮先引海水進第一格給你看
@@ -97,7 +101,7 @@ function SaltEasy({ oops, onDone }: { oops: () => void; onDone: () => void }) {
     sfx('SE-02');
     // 從第 2 天再來（第 1 天照小蓮示範的）
     const d0 = easyDay(lv, freshEasy(lv), { kind: 'fill', pan: 0 }, false, 0);
-    setPans(d0.pans); setDay(1); setAct(null); setCover(false); setWashed([]); setSay(null);
+    setPans(d0.pans); setDay(1); setAct(null); setCover(false); setWashed([]); setSay(null); rained.current = false;
   };
   const actBtn = (a: EasyAct, label: string) => (
     <button
