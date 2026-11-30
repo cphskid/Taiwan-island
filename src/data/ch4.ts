@@ -360,6 +360,9 @@ export const SALT_EASY_SAY = {
   shade: { who: 'chen', text: '今天出太陽，可是草蓆蓋著，鹽田曬不到。' } as Line,
   short: (n: number) => ({ who: 'chen', text: `12 天過去，只收了 ${n} 籃鹽。再看一次天氣：下雨那天要蓋草蓆。` }) as Line,
   hint: { who: 'chen', text: '明天要下雨的話，今天先把能收的鹽收起來；下雨那天，記得蓋草蓆。' } as Line,
+  // 2026-11-30 問題回報 #102：12 天都沒按過「收鹽」，失敗時要講這件事，不要只講草蓆
+  nocollect: (n: number) => ({ who: 'chen', text: `田裡結好的鹽要按「收鹽」才會進籃子喔！現在只算到 ${n} 籃。收完那格空出來，才能再引海水曬下一批。` }) as Line,
+  sunny: (n: number) => ({ who: 'chen', text: `12 天過去，只收了 ${n} 籃鹽。鹽結好就趕快收，空出來的鹽田馬上再引海水，晴天才不會浪費。` }) as Line,
   spot: { who: 'xlian', mood: 'thinking', text: '發亮的是陳先生建議今天做的事！' } as Line,
   good: { who: 'chen', text: '鹽收夠了！晴天曬、雨天蓋，看天吃飯，也要會安排。' } as Line,
 };
