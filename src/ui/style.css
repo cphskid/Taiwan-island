@@ -2710,6 +2710,9 @@ button.v-chip{cursor:pointer}
 .canoe i,.canoe button{width:36px;height:36px;border-radius:8px;border:2px solid #5a3a1a}
 .canoe button{cursor:pointer;background:#fff8e8}
 .canoe .red{background:#c9442b}.canoe .white{background:#fff}.canoe .black{background:#222}
+/* 還沒塗的格子：虛線＋問號、斜紋底，跟「白色」分得出來（問題回報 #133：沒塗的格子看起來就像白色，以為塗好了卻一直過不了） */
+.canoe button.none{background:repeating-linear-gradient(45deg,#e9d8b4 0 5px,#d9c495 5px 10px);border-style:dashed;color:#8a6a3a;font:700 18px var(--f);line-height:1}
+.canoe button.none::after{content:'?'}
 .canoe.ref{transform:scale(.8)}
 .canoe span{margin-left:6px;font-size:22px}
 .isle-stamp .postmark{margin:8px auto 12px}
