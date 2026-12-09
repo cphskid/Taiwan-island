@@ -34,14 +34,14 @@ export interface ChapterInfo {
   playable: boolean;
   gear: number | null; // 時光鐘上的第幾個齒輪孔（0 在最上面，順時針）；終章沒有齒輪
   labelUp?: boolean; // 章名改放在裂縫左邊（跟旁邊的章擠在一起時）
-  badge: string; // 章節徽章（I-06，public/img/island/badge-*）；第二章還沒有專屬的，先用空白徽章
+  badge: string; // 章節徽章（I-06，public/img/island/badge-*）；第二章 badge-millet 是 2026-12-09 補的（問題回報 #129：本來是空白徽章）
 }
 
 const rift = (i: number): Pt => ({ x: SEEDS[i].seeds[0][0], y: SEEDS[i].seeds[0][1] });
 
 export const CHAPTERS: ChapterInfo[] = [
   { id: 'ch1', region: 1, no: '第一章', title: '島嶼的第一道火光', era: '史前', place: '東海岸八仙洞、北海岸十三行', grows: '洞穴與海邊的火光', rift: rift(0), playable: true, gear: 0, badge: 'fire' },
-  { id: 'ch2', region: 2, no: '第二章', title: '山林與部落', era: '原住民族', place: '中央山脈', grows: '山上部落、鹿群', rift: rift(1), playable: true, gear: 1, badge: 'blank' },
+  { id: 'ch2', region: 2, no: '第二章', title: '山林與部落', era: '原住民族', place: '中央山脈', grows: '山上部落、鹿群', rift: rift(1), playable: true, gear: 1, badge: 'millet' },
   { id: 'ch3', region: 3, no: '第三章', title: '大航海時代', era: '荷西', place: '台南大員、基隆和平島', grows: '熱蘭遮城、聖薩爾瓦多城', rift: rift(2), playable: true, gear: 2, badge: 'ship' },
   { id: 'ch4', region: 4, no: '第四章', title: '東寧屯田', era: '鄭氏', place: '台南平原', grows: '田園、營盤', rift: rift(3), playable: true, gear: 3, badge: 'rice' },
   { id: 'ch5', region: 5, no: '第五章', title: '八堡圳', era: '清領', place: '彰化平原', grows: '八堡圳與綠色稻田', rift: { x: 1327, y: 1443 }, playable: true, gear: 4, badge: 'canal' },
