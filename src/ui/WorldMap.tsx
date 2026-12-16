@@ -11,6 +11,9 @@ import { ReportButton } from './Report';
 import { NOW_LINES, NOW_ON, NOW_PLACES, NOW_URL, unlockNow, type Era, type NowPlace } from '../data/now';
 import { warm } from './warm';
 import { mark } from '../perf';
+import { PARK_URL } from '../net/park';
+// 2026-12-16 時光博物館（樂園 museum/）：圖鑑卡變展品、過章開動手展台；有拿到卡才出現小門牌
+const MUSEUM = PARK_URL ? `${PARK_URL}museum/` : null;
 
 // 點到小人或動物的聲音
 const ACTOR_SE: Partial<Record<ActorDef['kind'], SeCode>> = { buffalo: 'SE-63', dog: 'SE-65', hen: 'SE-66' };
@@ -280,6 +283,11 @@ export function WorldMap({ world, setWorld, onEnter, back, onPrologue, onPlace, 
               <span className="tool-icon">📖</span>圖鑑 {CARD_ORDER.filter((id) => world.cards.includes(id)).length}/{CARD_ORDER.length}
             </button>
           )}
+          {MUSEUM && world.cards.length > 0 && (
+            <a className="tool" href={MUSEUM} onClick={() => sfx('SE-03')}>
+              <span className="tool-icon">🏛️</span>博物館
+            </a>
+          )}
           <SoundToggle />
           <ReportButton className="tool" screen={`map-${era}`} />
         </>}
@@ -391,6 +399,11 @@ export function WorldMap({ world, setWorld, onEnter, back, onPrologue, onPlace, 
           <button className="nav-btn" onClick={() => { sfx('SE-03'); setBook(true); }}>
             <span className="nav-icon">📖</span><span>圖鑑 {CARD_ORDER.filter((id) => world.cards.includes(id)).length}</span>
           </button>
+          {MUSEUM && world.cards.length > 0 && (
+            <a className="nav-btn" href={MUSEUM} onClick={() => sfx('SE-03')}>
+              <span className="nav-icon">🏛️</span><span>博物館</span>
+            </a>
+          )}
         </nav>
       )}
       {eraWarp > 0 && <div key={eraWarp} className={`era-warp to-${era}`} />}
